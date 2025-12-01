@@ -1,0 +1,73 @@
+services:
+  nomad-server:
+    image: hashicorp/nomad:1.8
+    container_name: nomad-server
+    command: agent -config=/etc/nomad/server.json
+    volumes:
+      - ./config/nomad-server.json:/etc/nomad/server.json
+      - nomad-data:/opt/nomad
+    depends_on:
+      - consul-server
+    networks:
+      - microservice
+    ports:
+      - "4646:4646" # UI
+
+  consul-server:
+    image: consul:1.15.4
+    container_name: consul-server
+    volumes:
+      - consul-data:/consul/data
+      - ./config/consul-server.json:/consul/config/consul-server.json
+    networks:
+      - microservice
+    ports:
+      - "8500:8500"
+
+  nomad-client:
+    image: hashicorp/nomad:1.8
+    container_name: nomad-client
+    privileged: true
+    command: agent -client -config=/etc/nomad/config/nomad-client.json
+    volumes:
+      - ./config/nomad-client.json:/etc/nomad/config/nomad-client.json
+    depends_on:
+      - nomad-server
+    networks:
+      - microservice
+
+  consul-client:
+    image: consul:1.15.4
+    container_name: consul-client
+    volumes:
+      - ./config/consul-client.json:/consul/config/consul.json
+    depends_on:
+      - consul-server
+    networks:
+      - microservice
+
+#  service-a:
+#    build:
+#      context: ./service-a
+#      dockerfile: Dockerfile
+#    container_name: service-a
+#    image: service-a:latest
+#    ports:
+#      - 8000:8000
+#    volumes:
+#      - service-a-volume:/var/www/html
+#    environment:
+#      - APP_NAME=Laravel-service-a
+#      - APP_ENV=local
+#      - APP_DEBUG=true
+#    networks:
+#      - microservice
+
+networks:
+  microservice:          # define a custom network
+    driver: bridge
+
+volumes:
+  service-a-volume:
+  nomad-data:
+  consul-data:

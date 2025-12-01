@@ -1,0 +1,10 @@
+{
+  "datacenter": "dc1",
+  "node_name": "consul-client",
+  "server": false,
+  "ui": false,
+  "data_dir": "/opt/consul",
+  "bind_addr": "0.0.0.0",
+  "client_addr": "0.0.0.0",
+  "retry_join": ["consul-server"]
+}

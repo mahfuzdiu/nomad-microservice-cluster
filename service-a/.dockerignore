@@ -1,0 +1,50 @@
+# Dependency directories
+/vendor/
+/node_modules/
+
+# Environment files (except production .env)
+.env
+.env.local
+.env.testing
+
+# Log files
+/storage/logs/
+*.log
+
+# Cache files
+storage/framework/cache/*
+storage/framework/views/*
+bootstrap/cache/*
+!storage/framework/cache/.gitkeep
+!storage/framework/views/.gitkeep
+!bootstrap/cache/.gitkeep
+
+# Development and IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# Testing files
+/coverage/
+/tests/
+
+# Build and deployment
+/dist/
+/build/
+
+# Temporary files
+/tmp/

@@ -1,0 +1,21 @@
+{
+  "name": "nomad-server",
+  "datacenter": "dc1",
+  "bind_addr": "0.0.0.0",
+  "data_dir": "/opt/nomad",
+
+  "server": {
+    "enabled": true,
+    "bootstrap_expect": 1
+  },
+
+  "advertise": {
+    "http": "{{GetPrivateIP}}:4646",
+    "rpc": "{{GetPrivateIP}}:4647",
+    "serf": "{{GetPrivateIP}}:4648"
+  },
+
+  "consul": {
+    "address": "consul-server:8500"
+  }
+}
